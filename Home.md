@@ -20,10 +20,15 @@ En nuestra cocina inteligente tendríamos varios sensores: un detector de fuego,
 
 **Sensores/actuadores requiridos**
 PIR Motion Sensor
+
 Analog Gas Sensor
+
 Linear Temperature Sensor
+
 Active Buzzer Module
+
 Sensor de llama (IR)
+
 Relé Shelly 1
 
 
