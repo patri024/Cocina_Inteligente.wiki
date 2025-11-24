@@ -1,9 +1,11 @@
 Cocina_Inteligente wiki!
 
 **Nombre del grupo**
+
 Kitchen Safety Systems Group
 
-**Nombre de la solución IoT.**
+**Nombre de la solución IoT**
+
 IoT SmartCooking Safety
 
 **Miembros do grupo e roles**
