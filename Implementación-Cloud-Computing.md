@@ -1,5 +1,5 @@
 
-Se implementan inicialmente una primera prueba de una Raspberry Pi virtual que simula sensores con envio de datos de forma periódica
+Se inicia una primera prueba de una Raspberry Pi virtual que simula sensores con envio de datos de forma periódica
 
 <img width="876" height="311" alt="image" src="https://github.com/user-attachments/assets/7a629987-dff2-45dc-930b-802e898fc452" />
 
