@@ -32,12 +32,18 @@ Abrimos la configuración del nodo OpenWeatherMap in. Se introduce la API Key ob
 
 <img width="787" height="307" alt="image" src="https://github.com/user-attachments/assets/4d542728-838a-4449-b867-b44ce369f634" />
 
+
 6. Despliegue y ejecución
+
 
 Pulsamos el botón Deploy (1) para aplicar los cambios en el flujo. Luego presionamos Start (2) para iniciar la ejecución. 
 
 <img width="458" height="574" alt="image" src="https://github.com/user-attachments/assets/0bc3c007-016b-4dac-83a7-9e458a4d6073" />
 
+
+
 Finalmente verificamos en la consola de debugging el estado actual del tiempo proporcionado por OpenWeatherMap para la ciudad indicada.
+
+
 <img width="401" height="783" alt="image" src="https://github.com/user-attachments/assets/0ed00038-ef46-4d3a-8736-517cef3bb1e9" />
 
