@@ -1,7 +1,9 @@
 BUZZER
 
 <img width="1074" height="732" alt="image" src="https://github.com/user-attachments/assets/7906246e-60fc-41a9-8123-ad8d27c1c71b" />
-<img width="810" height="724" alt="image" src="https://github.com/user-attachments/assets/2b88c8b6-8e11-4af2-b5c7-cc00c7a9e5df" />
+
+<img width="835" height="741" alt="image" src="https://github.com/user-attachments/assets/20f6b407-dcd0-473e-be71-0859e6fe6953" />
+
 <img width="882" height="587" alt="image" src="https://github.com/user-attachments/assets/c0306225-34b7-45b0-b006-fc74108f6582" />
 
 
@@ -11,6 +13,10 @@ BUZZER
 
 RELÉ
 
-<img width="834" height="512" alt="image" src="https://github.com/user-attachments/assets/0f349129-f341-4732-9c36-7fe64e39b2c1" />
-<img width="748" height="645" alt="image" src="https://github.com/user-attachments/assets/13b526cc-743e-44df-8431-91f0787d36c6" />
-<img width="823" height="551" alt="image" src="https://github.com/user-attachments/assets/a98c5bd0-5ac3-43ac-8fb3-8b09314898f7" />
+<img width="1013" height="525" alt="image" src="https://github.com/user-attachments/assets/6c80e961-ec9d-47f6-aec6-bbb06906cdc5" />
+
+<img width="898" height="702" alt="image" src="https://github.com/user-attachments/assets/46bd9401-b61c-40cb-9f17-a752caecddb1" />
+
+<img width="698" height="464" alt="image" src="https://github.com/user-attachments/assets/eaeef3b6-e5d2-43e2-96f0-81689d04217a" />
+
+
