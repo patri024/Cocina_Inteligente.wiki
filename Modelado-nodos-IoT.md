@@ -1,4 +1,4 @@
-BUZZER
+**BUZZER**
 
 <img width="1074" height="732" alt="image" src="https://github.com/user-attachments/assets/7906246e-60fc-41a9-8123-ad8d27c1c71b" />
 
@@ -11,7 +11,11 @@ BUZZER
 
 
 
-RELÉ
+
+
+
+
+**RELÉ**
 
 <img width="1013" height="525" alt="image" src="https://github.com/user-attachments/assets/6c80e961-ec9d-47f6-aec6-bbb06906cdc5" />
 
