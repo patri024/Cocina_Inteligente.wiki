@@ -1,10 +1,10 @@
 **BUZZER**
 
-<img width="1074" height="732" alt="image" src="https://github.com/user-attachments/assets/7906246e-60fc-41a9-8123-ad8d27c1c71b" />
+<img width="1015" height="455" alt="image" src="https://github.com/user-attachments/assets/13e11ede-aae4-440e-9cb9-802bb41c48df" />
 
-<img width="835" height="741" alt="image" src="https://github.com/user-attachments/assets/20f6b407-dcd0-473e-be71-0859e6fe6953" />
+<img width="715" height="606" alt="image" src="https://github.com/user-attachments/assets/2f8a54ff-534a-42fa-be2e-2b9cf4817f52" />
 
-<img width="882" height="587" alt="image" src="https://github.com/user-attachments/assets/c0306225-34b7-45b0-b006-fc74108f6582" />
+<img width="933" height="605" alt="image" src="https://github.com/user-attachments/assets/e2f7fe94-bde7-425b-a10b-6bf35e909461" />
 
 
 
