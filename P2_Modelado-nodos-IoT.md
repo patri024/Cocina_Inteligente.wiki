@@ -1,7 +1,9 @@
  APARTADO 1: Modelar con Fritzing os nodos IoT do proxecto grupal e subir nunha nova sección da Wiki de GitHub o seguinte:  
 
 Captura do deseño de Fritzing de cada nodo IoT.
+
 Esquemático de cada nodo IoT.
+
 PCB de cada nodo IoT. 
 
 **BUZZER**
