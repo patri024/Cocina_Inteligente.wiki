@@ -1,6 +1,6 @@
 **Uploading de datos a la nube**
 
-Configuracion del LM35 y PIR
+//Configuracion del LM35 y PIR para que se comunique con el flow fuse
 
 #include <WiFi.h>
 #include <PubSubClient.h>
