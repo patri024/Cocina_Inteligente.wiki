@@ -1,4 +1,4 @@
-APARTADO 2:Captura do deseño de Fritzing de cada nodo IoT. Esquemático de cada nodo IoT. PCB de cada nodo IoT. Construír os nodos IoT deseñados no punto anterior co hardware real. Para elo proveerase a cada grupo do material solicitado.  
+APARTADO 2: Captura do deseño de Fritzing de cada nodo IoT. Esquemático de cada nodo IoT. PCB de cada nodo IoT. Construír os nodos IoT deseñados no punto anterior co hardware real. Para elo proveerase a cada grupo do material solicitado.  
 
 **Relé + Buzzer**
 
