@@ -1,147 +1,119 @@
 APARTADO 3: Desenvolver o código necesario para controlar os actuadores IoT hardware do proxecto grupal a través do dashboard remoto de Node-RED. 
 
+VISUALIZACIÓN DEL GASSENSOR
+
 ```markdown
+#include <WiFi.h> 
+#include <PubSubClient.h>  
+const char* ssid = "Galaxy A22 5G31b2"; 
+const char* password = "tbds6165"; 
+const char* mqttServer = "test.mosquitto.org"; 
+const int mqttPort = 1883; 
+const char* mqttUser = ""; 
+const char* mqttPassword = "";  
+WiFiClient espClient; 
+PubSubClient client(espClient); 
 
-//Configuracion del LM35 y PIR para que se comunique con el flow fuse
+const int sensorPinMQ2 = 4;
 
-#include <WiFi.h>
-#include <PubSubClient.h>
-//inicio de pir
-byte sensorPin = 3;
-byte indicator = 13;
-
-
-// Credenciais da rede Wifi
-const char* ssid = "Livebox7-281A-WiFi7";
-const char* password = "QmF4pW6xQQcN";
-
-// Configuración do broker MQTT
-const char* mqtt_server = "test.mosquitto.org";
-const int mqtt_port = 1883;
-const char* mqtt_topic = "Practica_2_devices_JGP";
-
-// Led que se acenderá/apagará
-const int ledPin = LED_BUILTIN;
-
-
-WiFiClient espClient;
-PubSubClient client(espClient);
-
-
-
-void setup_wifi() {
-  delay(10);
-  Serial.println();
-  Serial.print("Conectando a ");
-  Serial.println(ssid);
-  WiFi.begin(ssid, password);
-  while (WiFi.status() != WL_CONNECTED) {
-  delay(1000);
-  Serial.print(".");
-  }
-  Serial.println("");
-  Serial.println("WiFi conectada!");
-  Serial.println("IP: ");
-  Serial.println(WiFi.localIP());
-}
-
-// Función de callback que procesa as mensaxes MQTT recibidas
-void callback(char* topic, byte* payload, unsigned int length) {
-  Serial.print("Mensaxe recibida[");
-  Serial.print(topic);
-  Serial.print("] ");
-
-  // Imprimese o payload da mensaxe
-  String message;
-  for (int i = 0; i < length; i++) {
-    message += (char)payload[i];
-  }
-Serial.println(message);
-}
-
-
-// Reconecta co broker MQTT se se perde a conexión
-void reconnect() {
-  while (!client.connected()) {
-    Serial.print("Intentando conectar a broker MQTT...");
-    // Inténtase conectar indicando o ID do dispositivo
-    //IMPORTANTE: este ID debe ser único!
-    if (client.connect("NAPIoT-P2-Rec")) {
-      Serial.println("conectado!");
-      // Subscripción ao topic
-      client.subscribe(mqtt_topic);
-      Serial.println("Subscrito ao topic");
-  } else {
-      Serial.print("erro na conexión, erro=");
-      Serial.print(client.state());
-      Serial.println(" probando de novo en 5 segundos");
-      delay(5000);
-    }
-  }
-}
-
-void setup() {
-// Configuración do pin do LED
-  pinMode(ledPin, OUTPUT);
-  digitalWrite(ledPin, LOW);
-  // Configuración do porto serie
-  Serial.begin(9600);
-  // Conexión coa WiFi
-  setup_wifi();
-  // Configuración de MQTT
-  client.setServer(mqtt_server, mqtt_port);
-  client.setCallback(callback);
-  //lm35-pir
-  pinMode(sensorPin,INPUT);
-  pinMode(indicator,OUTPUT);
-}
-
-void loop() {
-    int val;
-    int dat;
-    //se configura LM35
-    for (int i = 0;i<i+1; i++) {
-      if(i % 2 == 0){
-          val=analogRead(4);//Connect LM35 on Analog 0
-          dat=(500 * val) /4096;;
-
-          Serial.print("Temp:"); //Display the temperature on Serial monitor
-          Serial.print(dat);
-          Serial.println("C");
-          delay(500); 
-
-
-      }else{ //se configura PIR
-        byte state = digitalRead(sensorPin);
-        digitalWrite(indicator,state);
-        if(state == 1)
-        Serial.println("Somebody is in this area!");
-        else if(state == 0)Serial.println("No one!");
-        Serial.print (i);
-        delay(500);
-        }
-      }
-    
-    
-    
-  // Verifica se o cliente está conectado
-  if (!client.connected()) {
-    reconnect();
-  }
-  client.loop();
-}
+void setup() {    
+  pinMode(sensorPinMQ2, INPUT);
+  Serial.begin(115200);
+  WiFi.begin(ssid, password);   
+  Serial.println("...................................");   
+   Serial.print("Conectando á WiFi.");   
+   while (WiFi.status() != WL_CONNECTED)        
+   {  delay(500);           
+   Serial.print(".") ;        
+   }   
+  Serial.println("Connectado á rede WiFi!"); 
+  client.setServer(mqttServer, mqttPort);   
+  while (!client.connected())   
+    {      Serial.println("Conectando ao broker MQTT...");       
+        // IMPORTANTE: O ID de cliente da seguinte línea (NodoNAPIoT) debe ser “único”!!        
+        if (client.connect("NodoNAPIoT", mqttUser, mqttPassword ))           
+        Serial.println("Conectado ao broker MQTT!");        
+        else        
+        {   Serial.print("Erro ao conectar co broker: ");            
+            Serial.print(client.state());            
+            delay(2000);        
+        }  
+    }  
+  }  
+  void loop() {   
+    client.loop();
+    char msg[50];  
+    int valorMQ2 = (analogRead(sensorPinMQ2)); 
+    Serial.println(valorMQ2);
+    sprintf(msg, "VALOR GAS: %d", valorMQ2);
+    client.publish("Practica_2_devices_JGP", msg); 
+    Serial.println(msg);
+    delay(10000);  
+  } 
 ```
-Al ejecutar se observa en consola
 
-<img width="344" height="193" alt="image" src="https://github.com/user-attachments/assets/a2384038-ef94-4269-ade3-36d815717b02" />
-<img width="604" height="314" alt="image" src="https://github.com/user-attachments/assets/cf20a450-370b-4e01-b3c8-cdd546ba81f9" />
+<img width="886" height="280" alt="image" src="https://github.com/user-attachments/assets/c2f261a4-5d22-412e-8f14-83174144096f" />
 
------------------------------------------------------------------------------------------------------------------------------------
+VISUALIZACIÓN DEL FLAME SENSOR 
+``` markdown
 
+#include <WiFi.h> 
+#include <PubSubClient.h>  
+const char* ssid = "Galaxy A22 5G31b2"; 
+const char* password = "tbds6165"; 
+const char* mqttServer = "test.mosquitto.org"; 
+const int mqttPort = 1883; 
+const char* mqttUser = ""; 
+const char* mqttPassword = "";  
+WiFiClient espClient; 
+PubSubClient client(espClient); 
 
+const int sensorPin = 5;
 
+void setup() {    
+  pinMode(sensorPin, INPUT);
+  Serial.begin(115200);
+  WiFi.begin(ssid, password);   
+  Serial.println("...................................");   
+   Serial.print("Conectando á WiFi.");   
+   while (WiFi.status() != WL_CONNECTED)        
+   {  delay(500);           
+   Serial.print(".") ;        
+   }   
+  Serial.println("Connectado á rede WiFi!"); 
+  client.setServer(mqttServer, mqttPort);   
+  while (!client.connected())   
+    {      Serial.println("Conectando ao broker MQTT...");       
+        // IMPORTANTE: O ID de cliente da seguinte línea (NodoNAPIoT) debe ser “único”!!        
+        if (client.connect("NodoNAPIoT", mqttUser, mqttPassword ))           
+        Serial.println("Conectado ao broker MQTT!");        
+        else        
+        {   Serial.print("Erro ao conectar co broker: ");            
+            Serial.print(client.state());            
+            delay(2000);        
+        }  
+    }  
+  }  
+  void loop() {   
+    client.loop();
+    char msg[50];  
+    int valor = digitalRead(sensorPin);
+    Serial.println(valor);
+    if (valor == 0){
+      sprintf(msg, "Fire detected !!!");
+      client.publish("Practica_2_devices_JGP", msg); 
+      Serial.println(msg);
+    }else{
+      sprintf(msg," No Fire detected !!!");
+      client.publish("Practica_2_devices_JGP", msg); 
+      Serial.println(msg);
+    } 
+    delay(10000);  
+  } 
 
-
+```
+<img width="886" height="439" alt="image" src="https://github.com/user-attachments/assets/0699d4e3-a6af-4e09-bd31-11b0276a9f05" />
+ 
 
 
 
