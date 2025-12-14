@@ -1,0 +1,147 @@
+APARTADO 4: Desenvolver o código necesario para controlar os actuadores IoT hardware do proxecto grupal a través do dashboard remoto de Node-RED.  
+CODIGO DE CONTROL PARA LOS SENSORES DE LLAMA Y GAS :
+#include <WiFi.h> 
+#include <PubSubClient.h> 
+// Credenciais da rede Wifi 
+const char* ssid = "Galaxy A22 5G31b2";
+const char* password = "tbds6165"; 
+// Configuración do broker MQTT 
+const char* mqtt_server = "test.mosquitto.org"; 
+const int mqtt_port = 1883; 
+const char* mqtt_topic = "devices/NAPIoT-P2-Rec-JGP2"; 
+
+
+//PIN
+const int pinFire   = 5;    // Sensor fuego 
+const int pinMQ2    = 4;    // MQ-2 
+const int pinRelay  = 1;    // Relé
+const int pinBuzzer = 42;   // Buzzer
+
+//UMBRAL
+const int gasThreshold = 300;
+
+WiFiClient espClient; 
+PubSubClient client(espClient);  
+
+// Función para conectar á WiFi 
+void setup_wifi() {   
+  delay(10);   
+  Serial.println();   
+  Serial.print("Conectando a ");   
+  Serial.println(ssid);    
+  
+  WiFi.begin(ssid, password);    
+  
+  while (WiFi.status() != WL_CONNECTED) {     
+    delay(1000);     
+    Serial.print(".");   
+  }    
+  
+  Serial.println("");   
+  Serial.println("WiFi conectada!");   
+  Serial.println("IP: ");   
+  Serial.println(WiFi.localIP()); 
+}  
+// Función de callback que procesa as mensaxes MQTT recibidas 
+void callback(char* topic, byte* payload, unsigned int length) {   
+  Serial.print("Mensaxe recibida[");   
+  Serial.print(topic);   
+  Serial.print("] ");    
+  
+  // Imprimese o payload da mensaxe   
+  String message;   
+  for (int i = 0; i < length; i++) {     
+    message += (char)payload[i];   
+  }   
+  
+  Serial.println(message);
+      
+// TODO CORRECTO
+  if (message == "0") {
+    Serial.println("ALL IS OKEY");
+  }
+  // Comando combinado: apagar relé + buzzer
+  else if (message == "1") {
+    digitalWrite(pinRelay, LOW);
+    digitalWrite(pinBuzzer, LOW);
+    Serial.println("RELE + BUZZER OFF");
+  }
+  // Comando individual BUZZER
+  else if (message ==  "2") {
+    Serial.println("BUZZER ON");
+  }
+
+}
+
+// Reconecta co broker MQTT se se perde a conexión 
+void reconnect() {   
+  while (!client.connected()) {     
+    Serial.print("Intentando conectar a broker MQTT...");          
+    
+    // Inténtase conectar indicando o ID do dispositivo     
+    //IMPORTANTE: este ID debe ser único!     
+    if (client.connect("NAPIoT-P2-Rec")) {       
+      Serial.println("conectado!");              
+      
+      // Subscripción ao topic       
+      client.subscribe(mqtt_topic);       
+      Serial.println("Subscrito ao topic");     
+    } else {       
+      Serial.print("erro na conexión, erro=");       
+      Serial.print(client.state());       
+      Serial.println(" probando de novo en 5 segundos");       
+      delay(5000);     
+    }   
+  } 
+}  
+
+void setup() {   
+
+  // Configuración do pin 
+  pinMode(pinFire, INPUT);
+  pinMode(pinMQ2, INPUT);
+  pinMode(pinRelay, OUTPUT);
+  pinMode(pinBuzzer, OUTPUT);
+
+  digitalWrite(pinRelay, LOW);
+  digitalWrite(pinBuzzer, LOW);
+  
+  
+  // Configuración do porto serie   
+  Serial.begin(115200);    
+  
+  // Conexión coa WiFi   
+  setup_wifi();    
+  
+  // Configuración de MQTT   
+  client.setServer(mqtt_server, mqtt_port);   
+  client.setCallback(callback); 
+}  
+
+void loop() {   
+    
+  if (!client.connected()) {     
+    reconnect();   
+  }   
+  client.loop(); 
+
+  int fire = digitalRead(pinFire);        
+  int gas  = analogRead(pinMQ2);   
+
+  String command = "0"; // default: todo OK
+
+  if (fire == 0) {
+    command = "1"; // apagar relé + buzzer
+  } else if (gas > gasThreshold) {
+    command = "2"; //buzzer
+  }
+
+  // Publicar comando en MQTT
+  client.publish(mqtt_topic, command.c_str());
+
+  // Debug
+  Serial.print("Fuego: "); Serial.print(fire == 0 ? "DETECTADO" : "NO");
+  Serial.print(" | Gas: "); Serial.println(gas);
+  delay(5000); // cada 5 segundos
+} 
+
