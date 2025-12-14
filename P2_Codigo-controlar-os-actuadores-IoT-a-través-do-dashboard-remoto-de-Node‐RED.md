@@ -308,10 +308,8 @@ void loop() {
   Serial.print(" | temp: "); Serial.println(temp);
   delay(5000); // cada 5 segundos
 } 
-```
-
 Al ejecutar se observa en consola
 
-<img width="540" height="214" alt="image" src="https://github.com/user-attachments/assets/5cfb7352-eaf7-448f-b1d1-cdc94d3a5fe0" />
+<img width="1181" height="355" alt="image" src="https://github.com/user-attachments/assets/2991747a-0221-4bf0-b901-38027a3bd330" />
 
 
