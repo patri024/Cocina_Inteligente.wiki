@@ -1,5 +1,9 @@
 APARTADO 4: Desenvolver o código necesario para controlar os actuadores IoT hardware do proxecto grupal a través do dashboard remoto de Node-RED.  
 CODIGO DE CONTROL PARA LOS SENSORES DE LLAMA Y GAS :
+```markdown
+## Código 
+
+```cpp
 #include <WiFi.h> 
 #include <PubSubClient.h> 
 // Credenciais da rede Wifi 
