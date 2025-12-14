@@ -310,6 +310,6 @@ void loop() {
 } 
 Al ejecutar se observa en consola
 
-<img width="719" height="306" alt="image" src="https://github.com/user-attachments/assets/be6c07de-5b3c-48e0-81ac-58b7d58d7771" />
+<img width="540" height="214" alt="image" src="https://github.com/user-attachments/assets/5cfb7352-eaf7-448f-b1d1-cdc94d3a5fe0" />
 
 
