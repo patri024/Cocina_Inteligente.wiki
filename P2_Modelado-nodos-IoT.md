@@ -1,3 +1,9 @@
+ APARTADO 1: Modelar con Fritzing os nodos IoT do proxecto grupal e subir nunha nova sección da Wiki de GitHub o seguinte:  
+
+Captura do deseño de Fritzing de cada nodo IoT.
+Esquemático de cada nodo IoT.
+PCB de cada nodo IoT. 
+
 **BUZZER**
 
 <img width="1015" height="455" alt="image" src="https://github.com/user-attachments/assets/13e11ede-aae4-440e-9cb9-802bb41c48df" />
@@ -5,15 +11,6 @@
 <img width="715" height="606" alt="image" src="https://github.com/user-attachments/assets/2f8a54ff-534a-42fa-be2e-2b9cf4817f52" />
 
 <img width="933" height="605" alt="image" src="https://github.com/user-attachments/assets/e2f7fe94-bde7-425b-a10b-6bf35e909461" />
-
-
-
-
-
-
-
-
-
 
 **RELÉ**
 
