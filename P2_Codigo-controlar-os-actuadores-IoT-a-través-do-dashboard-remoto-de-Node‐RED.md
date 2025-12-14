@@ -307,7 +307,8 @@ void loop() {
   Serial.print("pir: "); Serial.print(pir == 0 ? "DETECTADO" : "NO");
   Serial.print(" | temp: "); Serial.println(temp);
   delay(5000); // cada 5 segundos
-} 
+} ```
+
 Al ejecutar se observa en consola
 
 <img width="540" height="214" alt="image" src="https://github.com/user-attachments/assets/5cfb7352-eaf7-448f-b1d1-cdc94d3a5fe0" />
