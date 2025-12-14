@@ -30,6 +30,23 @@ LM35 + PIR
 <img width="1496" height="629" alt="image" src="https://github.com/user-attachments/assets/610ed962-bd5a-4ed5-8f3c-f4b7e7584867" />
 <img width="898" height="615" alt="image" src="https://github.com/user-attachments/assets/5021bb8d-55fb-4851-912b-1561d70189bb" />
 
+**GAS SENSOR MQ2**
+<img width="1755" height="1136" alt="gas_sensor_bb" src="https://github.com/user-attachments/assets/a699743c-b55f-4bce-8412-5609083b53ea" />
+<img width="656" height="855" alt="gas_sensor_esquemático" src="https://github.com/user-attachments/assets/eb256699-c165-4167-a7c7-386fc7544f4e" />
+<img width="900" height="837" alt="gas_sensor_pcb" src="https://github.com/user-attachments/assets/00b9b594-f287-416a-89af-4fb0639c3bd5" />
+
+**FLAME SENSOR**
+<img width="1916" height="1260" alt="llama_placa_bb" src="https://github.com/user-attachments/assets/fab90a5f-d0af-41e9-a02d-627c9613d70f" />
+<img width="767" height="725" alt="llama_esquemático" src="https://github.com/user-attachments/assets/ce708278-89b0-4b3e-8cce-e9d6b53a5e59" />
+<img width="1378" height="837" alt="llama_pcb" src="https://github.com/user-attachments/assets/451da06e-9179-49cf-9e63-943c29215303" />
+
+
+
+
+
+
+
+
 
 
 
