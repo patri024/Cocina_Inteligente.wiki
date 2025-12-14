@@ -114,7 +114,63 @@ void setup() {
 ```
 <img width="886" height="439" alt="image" src="https://github.com/user-attachments/assets/0699d4e3-a6af-4e09-bd31-11b0276a9f05" />
  
+VISUALIZACIÓN DEL PIR
+```markdown
+#include <WiFi.h> 
+#include <PubSubClient.h>  
+const char* ssid = "Livebox7-281A-WiFi7"; 
+const char* password = "QmF4pW6xQQcN"; 
+const char* mqttServer = "test.mosquitto.org"; 
+const int mqttPort = 1883; 
+const char* mqttUser = ""; 
+const char* mqttPassword = "";  
+WiFiClient espClient; 
+PubSubClient client(espClient); 
 
+const int sensorPin = 3;
+
+void setup() {    
+  pinMode(sensorPin, INPUT);
+  Serial.begin(115200);
+  WiFi.begin(ssid, password);   
+  Serial.println("...................................");   
+   Serial.print("Conectando á WiFi.");   
+   while (WiFi.status() != WL_CONNECTED)        
+   {  delay(500);           
+   Serial.print(".") ;        
+   }   
+  Serial.println("Connectado á rede WiFi!"); 
+  client.setServer(mqttServer, mqttPort);   
+  while (!client.connected())   
+    {      Serial.println("Conectando ao broker MQTT...");       
+        // IMPORTANTE: O ID de cliente da seguinte línea (NodoNAPIoT) debe ser “único”!!        
+        if (client.connect("NodoNAPIoT", mqttUser, mqttPassword ))           
+        Serial.println("Conectado ao broker MQTT!");        
+        else        
+        {   Serial.print("Erro ao conectar co broker: ");            
+            Serial.print(client.state());            
+            delay(2000);        
+        }  
+    }  
+  }  
+  void loop() {   
+    client.loop();
+    char msg[50];  
+    int valor = digitalRead(sensorPin);
+    Serial.println(valor);
+    if (valor == 0){
+      sprintf(msg, "Somebody in this area !!!");
+      client.publish("Practica_2_devices_JGP", msg); 
+      Serial.println(msg);
+    }else{
+      sprintf(msg," No one !!!");
+      client.publish("Practica_2_devices_JGP", msg); 
+      Serial.println(msg);
+    } 
+    delay(10000);  
+  }
+```
+![Imagen de WhatsApp 2025-12-14 a las 23 54 08_65edcfed](https://github.com/user-attachments/assets/5d0583dd-393a-4fa3-8dd2-b47a79fd6635)
 
 
 
