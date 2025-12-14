@@ -307,7 +307,8 @@ void loop() {
   Serial.print("pir: "); Serial.print(pir == 0 ? "DETECTADO" : "NO");
   Serial.print(" | temp: "); Serial.println(temp);
   delay(5000); // cada 5 segundos
-} ```
+} 
+```
 
 Al ejecutar se observa en consola
 
