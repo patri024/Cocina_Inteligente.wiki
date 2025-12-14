@@ -147,11 +147,17 @@ void loop() {
   delay(5000); // cada 5 segundos
 } 
 ```
-CUANDO SE DETECTA LA PRESENSCIA DE GAS:
+
+CUANDO ESTA TODO OKEY:
+
 <img width="886" height="633" alt="image" src="https://github.com/user-attachments/assets/252971ff-7de9-41da-ba82-ba778d497d23" />
+
 CUANDO SE DETECTA LA PRESENSCIA DE FUEGO:
+
 <img width="886" height="743" alt="image" src="https://github.com/user-attachments/assets/10ad33db-da48-4e8c-8a44-5d56e3d1899e" />
-CUANDO ESTA TODO OKEY
+
+CUANDO SE DETECTA LA PRESENSCIA DE GAS:
+
 <img width="886" height="746" alt="image" src="https://github.com/user-attachments/assets/3a6431c6-a80f-4f31-85bd-b2d951deb28b" />
 
 
