@@ -162,137 +162,154 @@ CUANDO SE DETECTA LA PRESENSCIA DE GAS:
 
 ```markdown
 
-//Configuracion del LM35 y PIR para que se comunique con el flow fuse
+//Configuracion del LM35 y PIR arduino
 
-#include <WiFi.h>
-#include <PubSubClient.h>
-//inicio de pir
+ #include <WiFi.h> 
+#include <PubSubClient.h> 
+// Credenciais da rede Wifi 
+const char* ssid = "Livebox7-281A-WiFi7";
+const char* password = "QmF4pW6xQQcN"; 
+// Configuración do broker MQTT 
+const char* mqtt_server = "test.mosquitto.org"; 
+const int mqtt_port = 1883; 
+const char* mqtt_topic = "devices/NAPIoT-P2-Rec-JGP2"; 
+
+
+//PIN
 byte sensorPin = 3;
 byte indicator = 13;
+const int pinTemp   = 4;    // Lm35 
+const int pinRelay  = 1;    // Relé
+const int pinBuzzer = 42;   // Buzzer
 
+//UMBRAL
+const int tempThreshold = 50;
 
-// Credenciais da rede Wifi
-const char* ssid = "Livebox7-281A-WiFi7";
-const char* password = "QmF4pW6xQQcN";
+WiFiClient espClient; 
+PubSubClient client(espClient);  
 
-// Configuración do broker MQTT
-const char* mqtt_server = "test.mosquitto.org";
-const int mqtt_port = 1883;
-const char* mqtt_topic = "Practica_2_devices_JGP";
-
-// Led que se acenderá/apagará
-const int ledPin = LED_BUILTIN;
-
-
-WiFiClient espClient;
-PubSubClient client(espClient);
-
-
-void setup_wifi() {
-  delay(10);
-  Serial.println();
-  Serial.print("Conectando a ");
-  Serial.println(ssid);
-  WiFi.begin(ssid, password);
-  while (WiFi.status() != WL_CONNECTED) {
-  delay(1000);
-  Serial.print(".");
+// Función para conectar á WiFi 
+void setup_wifi() {   
+  delay(10);   
+  Serial.println();   
+  Serial.print("Conectando a ");   
+  Serial.println(ssid);    
+  
+  WiFi.begin(ssid, password);    
+  
+  while (WiFi.status() != WL_CONNECTED) {     
+    delay(1000);     
+    Serial.print(".");   
+  }    
+  
+  Serial.println("");   
+  Serial.println("WiFi conectada!");   
+  Serial.println("IP: ");   
+  Serial.println(WiFi.localIP()); 
+}  
+// Función de callback que procesa as mensaxes MQTT recibidas 
+void callback(char* topic, byte* payload, unsigned int length) {   
+  Serial.print("Mensaxe recibida[");   
+  Serial.print(topic);   
+  Serial.print("] ");    
+  
+  // Imprimese o payload da mensaxe   
+  String message;   
+  for (int i = 0; i < length; i++) {     
+    message += (char)payload[i];   
+  }   
+  
+  Serial.println(message);
+      
+// TODO CORRECTO
+  if (message == "0") {
+    Serial.println("ALL IS OKEY");
   }
-  Serial.println("");
-  Serial.println("WiFi conectada!");
-  Serial.println("IP: ");
-  Serial.println(WiFi.localIP());
-}
-
-// Función de callback que procesa as mensaxes MQTT recibidas
-void callback(char* topic, byte* payload, unsigned int length) {
-  Serial.print("Mensaxe recibida[");
-  Serial.print(topic);
-  Serial.print("] ");
-
-  // Imprimese o payload da mensaxe
-  String message;
-  for (int i = 0; i < length; i++) {
-    message += (char)payload[i];
+  // Comando combinado: apagar relé 
+  else if (message == "1") {
+    digitalWrite(pinRelay, LOW);
+    Serial.println("RELE + BUZZER OFF");
   }
-Serial.println(message);
-}
-
-
-// Reconecta co broker MQTT se se perde a conexión
-void reconnect() {
-  while (!client.connected()) {
-    Serial.print("Intentando conectar a broker MQTT...");
-    // Inténtase conectar indicando o ID do dispositivo
-    //IMPORTANTE: este ID debe ser único!
-    if (client.connect("NAPIoT-P2-Rec")) {
-      Serial.println("conectado!");
-      // Subscripción ao topic
-      client.subscribe(mqtt_topic);
-      Serial.println("Subscrito ao topic");
-  } else {
-      Serial.print("erro na conexión, erro=");
-      Serial.print(client.state());
-      Serial.println(" probando de novo en 5 segundos");
-      delay(5000);
-    }
+  // Comando individual BUZZER
+  else if (message ==  "2") {
+    Serial.println("BUZZER ON");
   }
+
 }
 
-void setup() {
-// Configuración do pin do LED
-  pinMode(ledPin, OUTPUT);
-  digitalWrite(ledPin, LOW);
-  // Configuración do porto serie
-  Serial.begin(9600);
-  // Conexión coa WiFi
-  setup_wifi();
-  // Configuración de MQTT
-  client.setServer(mqtt_server, mqtt_port);
-  client.setCallback(callback);
-  //lm35-pir
-  pinMode(sensorPin,INPUT);
-  pinMode(indicator,OUTPUT);
-}
-
-void loop() {
-    int val;
-    int dat;
-    //se configura LM35
-    for (int i = 0;i<i+1; i++) {
-      if(i % 2 == 0){
-          val=analogRead(4);//Connect LM35 on Analog 0
-          dat=(500 * val) /4096;;
-
-          Serial.print("Temp:"); //Display the temperature on Serial monitor
-          Serial.print(dat);
-          Serial.println("C");
-          delay(500); 
-
-
-      }else{ //se configura PIR
-        byte state = digitalRead(sensorPin);
-        digitalWrite(indicator,state);
-        if(state == 1)
-        Serial.println("Somebody is in this area!");
-        else if(state == 0)Serial.println("No one!");
-        Serial.print (i);
-        delay(500);
-        }
-      }
+// Reconecta co broker MQTT se se perde a conexión 
+void reconnect() {   
+  while (!client.connected()) {     
+    Serial.print("Intentando conectar a broker MQTT...");          
     
+    // Inténtase conectar indicando o ID do dispositivo     
+    //IMPORTANTE: este ID debe ser único!     
+    if (client.connect("NAPIoT-P2-Rec")) {       
+      Serial.println("conectado!");              
+      
+      // Subscripción ao topic       
+      client.subscribe(mqtt_topic);       
+      Serial.println("Subscrito ao topic");     
+    } else {       
+      Serial.print("erro na conexión, erro=");       
+      Serial.print(client.state());       
+      Serial.println(" probando de novo en 5 segundos");       
+      delay(5000);     
+    }   
+  } 
+}  
+
+void setup() {   
+
+  // Configuración do pin 
+  pinMode(sensorPin, INPUT);
+  //pinMode(pintemp, INPUT);
+  pinMode(pinRelay, OUTPUT);
+  pinMode(pinBuzzer, OUTPUT);
+
+  digitalWrite(pinRelay, LOW);
+  digitalWrite(pinBuzzer, LOW);
+  
+  
+  // Configuración do porto serie   
+  Serial.begin(9600);    
+  
+  // Conexión coa WiFi   
+  setup_wifi();    
+  
+  // Configuración de MQTT   
+  client.setServer(mqtt_server, mqtt_port);   
+  client.setCallback(callback); 
+}  
+
+void loop() {   
     
-    
-  // Verifica se o cliente está conectado
-  if (!client.connected()) {
-    reconnect();
+  if (!client.connected()) {     
+    reconnect();   
+  }   
+  client.loop(); 
+
+  int pir = digitalRead(sensorPin);        
+  int temp  = analogRead(4);   
+
+  String command = "0"; // default: todo OK
+
+  if (pir == 0) {
+    command = "1"; // apagar relé 
+  } else if (temp > tempThreshold) {
+    command = "2"; //buzzer
   }
-  client.loop();
-}
-```
+
+  // Publicar comando en MQTT
+  client.publish(mqtt_topic, command.c_str());
+
+  // Debug
+  Serial.print("pir: "); Serial.print(pir == 0 ? "DETECTADO" : "NO");
+  Serial.print(" | temp: "); Serial.println(temp);
+  delay(5000); // cada 5 segundos
+} 
 Al ejecutar se observa en consola
 
-<img width="344" height="193" alt="image" src="https://github.com/user-attachments/assets/a2384038-ef94-4269-ade3-36d815717b02" />
-<img width="604" height="314" alt="image" src="https://github.com/user-attachments/assets/cf20a450-370b-4e01-b3c8-cdd546ba81f9" />
+<img width="719" height="306" alt="image" src="https://github.com/user-attachments/assets/be6c07de-5b3c-48e0-81ac-58b7d58d7771" />
 
 
