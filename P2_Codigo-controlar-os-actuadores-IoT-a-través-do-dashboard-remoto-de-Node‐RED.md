@@ -146,9 +146,7 @@ void loop() {
   Serial.print(" | Gas: "); Serial.println(gas);
   delay(5000); // cada 5 segundos
 } 
-
-<img width="886" height="746" alt="image" src="https://github.com/user-attachments/assets/111af6a5-006a-49d1-aa11-ef3584f851f2" />
-<img width="886" height="743" alt="image" src="https://github.com/user-attachments/assets/37affd32-cbbc-4577-b4eb-390bd9abfc29" />
-<img width="886" height="633" alt="image" src="https://github.com/user-attachments/assets/b710495e-6745-41f8-b867-a720957ea3f7" />
+```
+<img width="886" height="633" alt="image" src="https://github.com/user-attachments/assets/252971ff-7de9-41da-ba82-ba778d497d23" />
 
 
