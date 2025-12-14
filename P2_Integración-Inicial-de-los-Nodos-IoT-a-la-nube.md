@@ -143,6 +143,7 @@ void loop() {
 }
 ```
 Al ejecutar se observa en consola
+
 <img width="344" height="193" alt="image" src="https://github.com/user-attachments/assets/a2384038-ef94-4269-ade3-36d815717b02" />
 <img width="604" height="314" alt="image" src="https://github.com/user-attachments/assets/cf20a450-370b-4e01-b3c8-cdd546ba81f9" />
 
