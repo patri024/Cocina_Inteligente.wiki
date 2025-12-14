@@ -172,7 +172,9 @@ void setup() {
 ```
 ![Imagen de WhatsApp 2025-12-14 a las 23 54 08_65edcfed](https://github.com/user-attachments/assets/5d0583dd-393a-4fa3-8dd2-b47a79fd6635)
 
-LM35
+VISUALIZACIÓN LM35
+
+```markdown
 #include <WiFi.h> 
 #include <PubSubClient.h>  
 const char* ssid = "Livebox7-281A-WiFi7"; 
@@ -221,7 +223,7 @@ void setup() {
     Serial.println(msg);
     delay(10000);  
   } 
-
+```
 <img width="1663" height="665" alt="image" src="https://github.com/user-attachments/assets/3ce3fd5f-ab06-4092-8c31-1fd7a0417e3c" />
 
 
