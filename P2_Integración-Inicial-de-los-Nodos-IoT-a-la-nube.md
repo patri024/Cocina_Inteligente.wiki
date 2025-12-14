@@ -223,5 +223,56 @@ void setup() {
 
 <img width="1663" height="665" alt="image" src="https://github.com/user-attachments/assets/3ce3fd5f-ab06-4092-8c31-1fd7a0417e3c" />
 
+VISULAIZACIÓN DE LA TEMPERATURA
+#include <WiFi.h> 
+#include <PubSubClient.h>  
+const char* ssid = "Livebox7-281A-WiFi7"; 
+const char* password = "QmF4pW6xQQcN"; 
+const char* mqttServer = "test.mosquitto.org"; 
+const int mqttPort = 1883; 
+const char* mqttUser = ""; 
+const char* mqttPassword = "";  
+WiFiClient espClient; 
+PubSubClient client(espClient); 
+
+const int sensorPin = 7;
+
+void setup() {    
+  pinMode(sensorPin, INPUT);
+  Serial.begin(115200);
+  WiFi.begin(ssid, password);   
+  Serial.println("...................................");   
+   Serial.print("Conectando á WiFi.");   
+   while (WiFi.status() != WL_CONNECTED)        
+   {  delay(500);           
+   Serial.print(".") ;        
+   }   
+  Serial.println("Connectado á rede WiFi!"); 
+  client.setServer(mqttServer, mqttPort);   
+  while (!client.connected())   
+    {      Serial.println("Conectando ao broker MQTT...");       
+        // IMPORTANTE: O ID de cliente da seguinte línea (NodoNAPIoT) debe ser “único”!!        
+        if (client.connect("NodoNAPIoT", mqttUser, mqttPassword ))           
+        Serial.println("Conectado ao broker MQTT!");        
+        else        
+        {   Serial.print("Erro ao conectar co broker: ");            
+            Serial.print(client.state());            
+            delay(2000);        
+        }  
+    }  
+  }  
+  void loop() {   
+    client.loop();
+    char msg[50];  
+    int valor = (analogRead(sensorPin));
+    int dat=(500 * val) /4096;; 
+    Serial.println(dat);
+    sprintf(msg, "VALOR TEMP: %d", dat);
+    client.publish("Practica_2_devices_JGP", msg); 
+    Serial.println(msg);
+    delay(10000);  
+  }
+
+<img width="1190" height="237" alt="image" src="https://github.com/user-attachments/assets/302890c5-9e10-4728-ae7e-6b4aa3c59d4a" />
 
 
