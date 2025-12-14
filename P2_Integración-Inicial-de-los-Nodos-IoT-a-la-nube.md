@@ -57,17 +57,6 @@ void callback(char* topic, byte* payload, unsigned int length) {
     message += (char)payload[i];
   }
 Serial.println(message);
-
-// Controlamos o estado do LED en fucnión da mensaxe
-  if (message == "0") {
-    digitalWrite(ledPin, LOW); // Apaga o LED
-    Serial.println("LED OFF");
-  } else if (message == "1") {
-    digitalWrite(ledPin, HIGH); // Acende o LED
-    Serial.println("LED ON");
-  } else {
-    Serial.println("Comando descoñecido");
-  }
 }
 
 
