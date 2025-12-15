@@ -178,7 +178,7 @@ const char* mqtt_topic = "devices/NAPIoT-P2-Rec-JGP2";
 //PIN
 byte sensorPin = 3;
 byte indicator = 13;
-const int pinTemp   = 4;    // Lm35 
+const int pintemp   = 7;    // Lm35 
 const int pinRelay  = 1;    // Relé
 const int pinBuzzer = 42;   // Buzzer
 
@@ -263,7 +263,7 @@ void setup() {
 
   // Configuración do pin 
   pinMode(sensorPin, INPUT);
-  //pinMode(pintemp, INPUT);
+  pinMode(pintemp, INPUT);
   pinMode(pinRelay, OUTPUT);
   pinMode(pinBuzzer, OUTPUT);
 
@@ -290,7 +290,7 @@ void loop() {
   client.loop(); 
 
   int pir = digitalRead(sensorPin);        
-  int temp  = analogRead(4);   
+  int temp  = analogRead(sensortemp);   
 
   String command = "0"; // default: todo OK
 
