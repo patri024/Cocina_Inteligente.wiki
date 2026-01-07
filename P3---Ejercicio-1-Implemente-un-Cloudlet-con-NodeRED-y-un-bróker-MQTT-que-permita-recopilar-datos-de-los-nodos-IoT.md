@@ -43,11 +43,10 @@ const int   mqttPort     = 1883;
 const char* mqttUser     = "";
 const char* mqttPassword = "";
 
-// Asignación de pines (ajusta si tu cableado es distinto)
 const int pinPir   = 10; // PIR digital
 const int pinTemp  = 3;  // LM35 en ADC (si no lees bien, usa 4)
 
-WiFiClient espClient;        // <-- sin texto extra
+WiFiClient espClient;        
 PubSubClient client(espClient);
 
 void setup() {
@@ -100,11 +99,8 @@ void loop() {
            "{\"pir\":%d,\"temp\":%.2f,\"estado\":\"%s\",\"estadoTemp\":\"%s\"}",
            pir, tempC, msgOcup, msgTemp);
   client.publish("NAPIoT/P3", payload, true);
-
-  // Serial (opcional, para ver exactamente qué se publica)
   Serial.println(payload);
 
-  // LED indicador como tenías
   if (pir == 0) {
     digitalWrite(LED_BUILTIN, HIGH);
     delay(500);
