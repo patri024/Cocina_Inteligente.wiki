@@ -29,7 +29,7 @@ para poder comunicarnos con el mosquito se realizo la configuracion en el bloque
 <img width="633" height="572" alt="image" src="https://github.com/user-attachments/assets/29239408-334b-414f-ac7b-1ca1ac02fc6c" />
 
 Para el caso del ESP32 se configura en arduino con el siguiente codigo
-'''
+```
 #include <WiFi.h>
 #include <PubSubClient.h>
 
@@ -115,7 +115,7 @@ void loop() {
   delay(2000);
 }
 
-'''
+```
 
 y una ves ejecutado se puede observar tanto en el serial como en el mqtt los valores obtenidos de los sensores asi mismo que accion va generar de acuerdo al diseño:
 
