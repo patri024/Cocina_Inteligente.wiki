@@ -118,7 +118,7 @@ y una ves ejecutado se puede observar tanto en el serial como en el mqtt los val
 <img width="999" height="328" alt="image" src="https://github.com/user-attachments/assets/30f805e3-a26a-4edd-a92f-8b2651609a65" />
 <img width="356" height="530" alt="image" src="https://github.com/user-attachments/assets/46b02df9-be81-4577-bde8-b179f95054a3" />
 
-A continuación, también mostramos los actuadores de los sensores mq2 que mide la presencia de gas en el entorno y si se detecta o no llama en la cocina inteligente. 
+A continuación, también mostramos el sensores mq2 que mide la presencia de gas en el entorno y si se detecta o no llama en la cocina inteligente. 
 ```
 #include <WiFi.h> 
 #include <PubSubClient.h> 
