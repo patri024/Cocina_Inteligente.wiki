@@ -198,13 +198,84 @@ Incluir un dashboard que permita controlar los actuadores desde FOG. Para ello h
 Esto es todo lo que se ha implementado en node-red:
 <img width="857" height="457" alt="image" src="https://github.com/user-attachments/assets/bd44aba9-003e-4d6d-ac8d-cd8f090bb4f3" />
 Vemos que tenemos la visualización de los datos de los sensores obtenidos por pantalla, como se aprecia en la gráficas:
-<img width="1897" height="282" alt="image" src="https://github.com/user-attachments/assets/6bdb1df6-0e03-4529-994a-965b7d26613b" />
+<img width="910" height="475" alt="image" src="https://github.com/user-attachments/assets/c573fef9-c0eb-4dbf-9fa9-eda2b6171e28" />
 <img width="907" height="521" alt="image" src="https://github.com/user-attachments/assets/9e084e99-c85a-4a86-98c0-79825f8d1b60" />
 <img width="904" height="437" alt="image" src="https://github.com/user-attachments/assets/3cd5b9ae-bf6f-4c44-84be-a6d2e94eea7e" />
 <img width="917" height="488" alt="image" src="https://github.com/user-attachments/assets/89b49029-c9e4-403b-b208-cbf9321fec31" />
 
-Tambien
-<img width="910" height="475" alt="image" src="https://github.com/user-attachments/assets/c573fef9-c0eb-4dbf-9fa9-eda2b6171e28" />
+También se tiene un control manual de los actuadores, como en la anterior práctica P3 donde podemos encender y apagar tanto el buzzer como el relé. 
+<img width="1897" height="282" alt="image" src="https://github.com/user-attachments/assets/6bdb1df6-0e03-4529-994a-965b7d26613b" />
+Además se han incluido una configuración automática de una función en node-red, en las que se cambiarán los estados del relé y buzzer en función de los datos obtenidos por los sensores de forma automática. Además hemos añadido funciones para controlar el ultimo valor de los actuadores, tanto si es manual como automático, para modificar los actuadores de forma correcta.
+```
+let p = msg.payload;
 
-EJEMPLO ESTADOS RELE Y BUZZER 
+let estadoRelay  = context.get("estadoRelay")  || 1;
+let estadoBuzzer = context.get("estadoBuzzer") || 0;
+
+let tsRelay  = context.get("tsRelay")  || 0;
+let tsBuzzer = context.get("tsBuzzer") || 0;
+
+let temp = Number(p.temp);
+let gas  = Number(p.gas);
+let fire = Number(p.fire);
+let pir  = Number(p.pir);
+
+// Reglas automáticas
+let autoRelay  = estadoRelay;
+let autoBuzzer = estadoBuzzer;
+
+if (fire === 1) {
+  autoRelay = 0;
+  autoBuzzer = 1;
+}
+
+if (gas > 4000) {
+  autoRelay = 0;
+  autoBuzzer = 1;
+}
+
+if (temp > 50) {
+  autoBuzzer = 1;
+}
+
+const TIEMPO_MAX_INACTIVO = 10 * 60 * 1000;
+let ahora = Date.now();
+let ultimoMovimiento = context.get("ultimoMovimiento") || ahora;
+
+if (pir === 1) {
+  context.set("ultimoMovimiento", ahora);
+  ultimoMovimiento = ahora;
+}
+
+if ((ahora - ultimoMovimiento) > TIEMPO_MAX_INACTIVO) {
+  autoRelay = 0;
+}
+
+// SOLO actualizar si CAMBIA el estado
+if (autoRelay !== estadoRelay) {
+  estadoRelay = autoRelay;
+  tsRelay = Date.now();
+}
+
+if (autoBuzzer !== estadoBuzzer) {
+  estadoBuzzer = autoBuzzer;
+  tsBuzzer = Date.now();
+}
+
+// guardar estado y timestamp
+context.set("estadoRelay", estadoRelay);
+context.set("estadoBuzzer", estadoBuzzer);
+context.set("tsRelay", tsRelay);
+context.set("tsBuzzer", tsBuzzer);
+
+// salida
+msg.payload = {
+  relay: estadoRelay,
+  buzzer: estadoBuzzer
+};
+
+return msg;
+```
+
+Ejemplo del control de estados de los actuadores :
 <img width="1373" height="299" alt="image" src="https://github.com/user-attachments/assets/5a54d9d6-8d60-4caa-a855-d1df4a914d51" />
