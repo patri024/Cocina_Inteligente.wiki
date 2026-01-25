@@ -185,11 +185,6 @@ void loop() {
 
 ```
 
-<img width="1897" height="282" alt="image" src="https://github.com/user-attachments/assets/6bdb1df6-0e03-4529-994a-965b7d26613b" />
-<img width="907" height="521" alt="image" src="https://github.com/user-attachments/assets/9e084e99-c85a-4a86-98c0-79825f8d1b60" />
-<img width="904" height="437" alt="image" src="https://github.com/user-attachments/assets/3cd5b9ae-bf6f-4c44-84be-a6d2e94eea7e" />
-<img width="917" height="488" alt="image" src="https://github.com/user-attachments/assets/89b49029-c9e4-403b-b208-cbf9321fec31" />
-<img width="910" height="475" alt="image" src="https://github.com/user-attachments/assets/c573fef9-c0eb-4dbf-9fa9-eda2b6171e28" />
 
 
  FOG 
@@ -198,7 +193,12 @@ void loop() {
 <img width="1212" height="201" alt="Captura de pantalla 2026-01-15 175802" src="https://github.com/user-attachments/assets/6402e65f-4b96-4cb5-9042-5dfc786be801" />
 
 
+<img width="857" height="457" alt="image" src="https://github.com/user-attachments/assets/bd44aba9-003e-4d6d-ac8d-cd8f090bb4f3" />
+<img width="1897" height="282" alt="image" src="https://github.com/user-attachments/assets/6bdb1df6-0e03-4529-994a-965b7d26613b" />
+<img width="907" height="521" alt="image" src="https://github.com/user-attachments/assets/9e084e99-c85a-4a86-98c0-79825f8d1b60" />
+<img width="904" height="437" alt="image" src="https://github.com/user-attachments/assets/3cd5b9ae-bf6f-4c44-84be-a6d2e94eea7e" />
+<img width="917" height="488" alt="image" src="https://github.com/user-attachments/assets/89b49029-c9e4-403b-b208-cbf9321fec31" />
+<img width="910" height="475" alt="image" src="https://github.com/user-attachments/assets/c573fef9-c0eb-4dbf-9fa9-eda2b6171e28" />
+
 EJEMPLO ESTADOS RELE Y BUZZER 
 <img width="1373" height="299" alt="image" src="https://github.com/user-attachments/assets/5a54d9d6-8d60-4caa-a855-d1df4a914d51" />
-
-<img width="857" height="457" alt="image" src="https://github.com/user-attachments/assets/bd44aba9-003e-4d6d-ac8d-cd8f090bb4f3" />
