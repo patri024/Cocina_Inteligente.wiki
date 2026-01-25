@@ -186,21 +186,24 @@ void loop() {
 ```
 **FOG**
 
-Apartado 1: Conexión con FOG. Implementamos la conexión con la Raspberry Pi 5 y mostramos los datos obtenidos por los sensores como podemos apreciar a continuación: 
+**Apartado 1: Conexión con FOG**. Implementamos la conexión con la Raspberry Pi 5 y mostramos los datos obtenidos por los sensores como podemos apreciar a continuación: 
 
 ![WhatsApp Image 2026-01-25 at 17 04 34](https://github.com/user-attachments/assets/ff71ec13-cea4-4a39-92dd-ac4b626b59a9)
 Esta es la salida por monitor serie de la conexión fog y la muestra de los mensajes:
 
 <img width="1212" height="201" alt="Captura de pantalla 2026-01-15 175802" src="https://github.com/user-attachments/assets/6402e65f-4b96-4cb5-9042-5dfc786be801" />
 
-Apartado 2:
+**Apartado 2:**
 Incluir un dashboard que permita controlar los actuadores desde FOG. Para ello hemos implementado el control manual y automático de los actuadores, además de visualizar los datos por pantalla: 
-
+Esto es todo lo que se ha implementado en node-red:
 <img width="857" height="457" alt="image" src="https://github.com/user-attachments/assets/bd44aba9-003e-4d6d-ac8d-cd8f090bb4f3" />
+Vemos que tenemos la visualización de los datos de los sensores obtenidos por pantalla, como se aprecia en la gráficas:
 <img width="1897" height="282" alt="image" src="https://github.com/user-attachments/assets/6bdb1df6-0e03-4529-994a-965b7d26613b" />
 <img width="907" height="521" alt="image" src="https://github.com/user-attachments/assets/9e084e99-c85a-4a86-98c0-79825f8d1b60" />
 <img width="904" height="437" alt="image" src="https://github.com/user-attachments/assets/3cd5b9ae-bf6f-4c44-84be-a6d2e94eea7e" />
 <img width="917" height="488" alt="image" src="https://github.com/user-attachments/assets/89b49029-c9e4-403b-b208-cbf9321fec31" />
+
+Tambien
 <img width="910" height="475" alt="image" src="https://github.com/user-attachments/assets/c573fef9-c0eb-4dbf-9fa9-eda2b6171e28" />
 
 EJEMPLO ESTADOS RELE Y BUZZER 
