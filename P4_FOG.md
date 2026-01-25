@@ -191,6 +191,13 @@ void loop() {
 <img width="917" height="488" alt="image" src="https://github.com/user-attachments/assets/89b49029-c9e4-403b-b208-cbf9321fec31" />
 <img width="910" height="475" alt="image" src="https://github.com/user-attachments/assets/c573fef9-c0eb-4dbf-9fa9-eda2b6171e28" />
 
+
+ FOG 
+![WhatsApp Image 2026-01-25 at 17 04 34](https://github.com/user-attachments/assets/ff71ec13-cea4-4a39-92dd-ac4b626b59a9)
+
+<img width="1212" height="201" alt="Captura de pantalla 2026-01-15 175802" src="https://github.com/user-attachments/assets/6402e65f-4b96-4cb5-9042-5dfc786be801" />
+
+
 EJEMPLO ESTADOS RELE Y BUZZER 
 <img width="1373" height="299" alt="image" src="https://github.com/user-attachments/assets/5a54d9d6-8d60-4caa-a855-d1df4a914d51" />
 
