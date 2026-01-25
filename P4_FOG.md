@@ -280,7 +280,7 @@ return msg;
 Ejemplo del control de estados de los actuadores :
 <img width="1373" height="299" alt="image" src="https://github.com/user-attachments/assets/5a54d9d6-8d60-4caa-a855-d1df4a914d51" />
 
-**Apartado 3:** Se añade al código original un apartado que primero intente conexión con FOG y si esta no se consigue se continúa con Cloudnet.  
+**Apartado 3:** Se añade al código de la práctica anterior un apartado que primero intente conexión con FOG y si esta no se consigue se continúa con Cloudnet. Esta es la parte del código de arriba al cual hace referencia esto:
 ```
 bool conectarMQTT() {
   client.setServer(mqttFogServer, mqttFogPort);
