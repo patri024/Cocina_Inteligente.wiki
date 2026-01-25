@@ -205,7 +205,7 @@ Vemos que tenemos la visualización de los datos de los sensores obtenidos por p
 
 También se tiene un control manual de los actuadores, como en la anterior práctica P3 donde podemos encender y apagar tanto el buzzer como el relé. 
 <img width="1897" height="282" alt="image" src="https://github.com/user-attachments/assets/6bdb1df6-0e03-4529-994a-965b7d26613b" />
-Además se han incluido una configuración automática de una función en node-red, en las que se cambiarán los estados del relé y buzzer en función de los datos obtenidos por los sensores de forma automática. también hemos añadido funciones para controlar el ultimo valor de los actuadores, tanto si es manual como automático, para modificar los actuadores de forma correcta.
+Además se han incluido una configuración automática de una función en node-red, en las que se cambiarán los estados del relé y buzzer en función de los datos obtenidos por los sensores de forma automática. También hemos añadido funciones para controlar el ultimo valor de los actuadores, tanto si es manual como automático, para modificar los actuadores de forma correcta.
 ```
 let p = msg.payload;
 
@@ -279,3 +279,33 @@ return msg;
 
 Ejemplo del control de estados de los actuadores :
 <img width="1373" height="299" alt="image" src="https://github.com/user-attachments/assets/5a54d9d6-8d60-4caa-a855-d1df4a914d51" />
+
+**Apartado 3:** Se añade al código original un apartado que primero intente conexión con FOG y si esta no se consigue se continúa con Cloudnet.  
+```
+bool conectarMQTT() {
+  client.setServer(mqttFogServer, mqttFogPort);
+  Serial.println("Intentando conectar a FOG...");
+
+  if (client.connect("NodoNAPIoT_P3_FOG", mqttUserFOG, mqttPasswordFOG)) {
+    Serial.println("Conectado a FOG");
+    usandoFog = true;
+    return true;
+  }
+
+  client.setServer(mqttCloudServer, mqttCloudPort);
+  Serial.println("Intentando conectar a CLOUD...");
+
+  if (client.connect("NodoNAPIoT_P3_CLOUD", mqttUserCloud, mqttPasswordCloud)) {
+    Serial.println("Conectado a CLOUD");
+    usandoFog = false;
+    return true;
+  }
+
+  return false;
+}
+```
+
+Esto lo que hace es que al inicar la conexión se intente primero con fog y si esto no ocurre, lo intenta con cloudnet: 
+<img width="1383" height="158" alt="image" src="https://github.com/user-attachments/assets/57c5c575-c071-4318-b42a-770793f65c18" />
+
+
