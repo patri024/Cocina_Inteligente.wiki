@@ -205,7 +205,7 @@ Vemos que tenemos la visualización de los datos de los sensores obtenidos por p
 
 También se tiene un control manual de los actuadores, como en la anterior práctica P3 donde podemos encender y apagar tanto el buzzer como el relé. 
 <img width="1897" height="282" alt="image" src="https://github.com/user-attachments/assets/6bdb1df6-0e03-4529-994a-965b7d26613b" />
-Además se han incluido una configuración automática de una función en node-red, en las que se cambiarán los estados del relé y buzzer en función de los datos obtenidos por los sensores de forma automática. Además hemos añadido funciones para controlar el ultimo valor de los actuadores, tanto si es manual como automático, para modificar los actuadores de forma correcta.
+Además se han incluido una configuración automática de una función en node-red, en las que se cambiarán los estados del relé y buzzer en función de los datos obtenidos por los sensores de forma automática. también hemos añadido funciones para controlar el ultimo valor de los actuadores, tanto si es manual como automático, para modificar los actuadores de forma correcta.
 ```
 let p = msg.payload;
 
