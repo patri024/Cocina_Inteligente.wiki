@@ -1,4 +1,4 @@
-En esta última práctica del proyecto, vamos a adjuntar todo el código realizado para controlar los actuadores y obtener datos de los sensores asi como la conexión con una Raspberry Pi 5. A continuación adjuntamos todo el código completo.
+En esta última práctica del proyecto, vamos a adjuntar todo el código realizado para controlar los actuadores y obtener datos de los sensores. Además incluimos la conexión mediante con una Raspberry Pi 5. A continuación adjuntamos todo el código completo.
 
 ```
 #include <WiFi.h>
