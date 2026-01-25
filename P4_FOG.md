@@ -1,4 +1,4 @@
-
+En esta última práctica del proyecto, vamos a adjuntar todo el código realizado para controlar los actuadores y obtener datos de los sensores asi como la conexión con una Raspberry Pi 5. A continuación adjuntamos todo el código completo.
 
 ```
 #include <WiFi.h>
@@ -184,14 +184,17 @@ void loop() {
 }
 
 ```
+**FOG**
 
+Apartado 1: Conexión con FOG. Implementamos la conexión con la Raspberry Pi 5 y mostramos los datos obtenidos por los sensores como podemos apreciar a continuación: 
 
-
- FOG 
 ![WhatsApp Image 2026-01-25 at 17 04 34](https://github.com/user-attachments/assets/ff71ec13-cea4-4a39-92dd-ac4b626b59a9)
+Esta es la salida por monitor serie de la conexión fog y la muestra de los mensajes:
 
 <img width="1212" height="201" alt="Captura de pantalla 2026-01-15 175802" src="https://github.com/user-attachments/assets/6402e65f-4b96-4cb5-9042-5dfc786be801" />
 
+Apartado 2:
+Incluir un dashboard que permita controlar los actuadores desde FOG. Para ello hemos implementado el control manual y automático de los actuadores, además de visualizar los datos por pantalla: 
 
 <img width="857" height="457" alt="image" src="https://github.com/user-attachments/assets/bd44aba9-003e-4d6d-ac8d-cd8f090bb4f3" />
 <img width="1897" height="282" alt="image" src="https://github.com/user-attachments/assets/6bdb1df6-0e03-4529-994a-965b7d26613b" />
